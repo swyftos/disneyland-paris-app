@@ -1,8 +1,8 @@
 openapi: 3.1.0
 info:
   title: Disneyland Paris — APIs de l'application mobile (non officiel)
-  version: "7.17.2"
-  summary: Contrat REST/GraphQL observé dans l'application fr.disneylandparis.android v7.17.2.
+  version: "7.18"
+  summary: Contrat REST/GraphQL observé dans l'application fr.disneylandparis.android v7.18.
   description: |
     Description OpenAPI des endpoints documentés dans `DISNEYLAND_PARIS_API_SPEC.md`.
 
@@ -279,7 +279,7 @@ paths:
     get:
       tags: [CDN]
       operationId: getTilesConfig
-      summary: Configuration des tuiles de carte (v7.17)
+      summary: Configuration des tuiles de carte (v7.18)
       x-source: observed
       x-last-verified: "2026-11-27"
       security: []
