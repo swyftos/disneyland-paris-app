@@ -1,6 +1,6 @@
 # 🏰 Disneyland Paris - Spécification Complète de l'Application & Guide des APIs Officielles
 
-> **Dernière version analysée** : `7.17.2` (`versionCode 1017172292`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — diff complet depuis `7.16.0`)  
+> **Dernière version analysée** : `7.18` (`versionCode 1017180298`, `BUILD_LABEL MAPLE_LAKE`, `minSdkVersion 29` / Android 10+, `targetSdkVersion 36`, App ID `fr.disneylandparis.android` — diff complet depuis `7.17.2`, voir [`CHANGELOG.md`](./CHANGELOG.md)). Nouveautés `7.18` : clés de chambre **NFC → BLE uniquement** (SDK Allegion, hors périmètre REST/GraphQL), ajout Amplitude, `tilesConfig717` → `tilesConfig718`.  
 > **Type d'architecture** : React Native + Expo SDK 53 (Hermes Bytecode v96) + SDKs Natifs Android (Kotlin / Java)  
 > **Cible de ce document** : Développeurs & Agents IA souhaitant comprendre l'architecture interne complète de l'application Disneyland Paris et intégrer directement ses API officielles (WaitTimes, Schedules, GraphQL, DRS, OneID) de manière robuste.
 

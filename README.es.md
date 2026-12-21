@@ -1,19 +1,19 @@
 [🇫🇷 Français](README.md) | [🇬🇧 English](README.en.md) | [🇪🇸 Español](README.es.md)
 
-> 🌐 *Traducción de [`README.md`](README.md) (el francés es la versión de referencia) — última sincronización: 2026-11-27.*
+> 🌐 *Traducción de [`README.md`](README.md) (el francés es la versión de referencia) — última sincronización: 2026-12-20.*
 
-# 🏰 Disneyland Paris — Ingeniería Inversa y Documentación API (v7.17.2)
+# 🏰 Disneyland Paris — Ingeniería Inversa y Documentación API (v7.18)
 
 [![Disney API](https://img.shields.io/badge/Disney_API-Official_Direct-blue.svg)](https://api.disneylandparis.com)
-[![Version](https://img.shields.io/badge/App_Version-7.17.2_(Build_1017172292)-purple.svg)](../../releases)
+[![Version](https://img.shields.io/badge/App_Version-7.18_(Build_1017180298)-purple.svg)](../../releases)
 [![Architecture](https://img.shields.io/badge/Stack-Expo_SDK_53_+_Hermes_v96-61dafb.svg)](https://reactnative.dev)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://python.org)
 [![Auth](https://img.shields.io/badge/Auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
 
-Especificación técnica completa, ingeniería inversa e integración directa con las APIs oficiales de la aplicación móvil **Disneyland Paris (`fr.disneylandparis.android`, v7.17.2, `versionCode 1017172292`, `minSdkVersion 29` / Android 10+)**.
+Especificación técnica completa, ingeniería inversa e integración directa con las APIs oficiales de la aplicación móvil **Disneyland Paris (`fr.disneylandparis.android`, v7.18, `versionCode 1017180298`, `minSdkVersion 29` / Android 10+)**.
 
 > 📦 **Código fuente descompilado y archivos:**
-> * **v7.17.2 (última versión)**: El paquete descompilado completo está disponible en [**GitHub Releases**](../../releases).
+> * **v7.18 (última versión)**: El paquete descompilado completo está disponible en [**GitHub Releases**](../../releases).
 > * **v7.16 (versión anterior)**: Archivada en la rama [`archive/v7.16`](../../tree/archive/v7.16) y la etiqueta [`V7.16-archive`](../../releases/tag/V7.16-archive).
 
 > ℹ️ La especificación completa ([`DISNEYLAND_PARIS_API_SPEC.md`](./DISNEYLAND_PARIS_API_SPEC.md)) está redactada en francés.
@@ -21,7 +21,7 @@ Especificación técnica completa, ingeniería inversa e integración directa co
 ---
 
 ## 📑 Índice
-1. [Novedades v7.16 → v7.17.2](#-novedades-v716--v7172)
+1. [Novedades v7.17.2 → v7.18](#-novedades-v7172--v718)
 2. [Instalación](#-instalación)
 3. [Arquitectura y Mapa de APIs](#-arquitectura-y-mapa-de-apis)
 4. [Esquemas JSON Esenciales](#-esquemas-json-esenciales)
@@ -33,15 +33,13 @@ Especificación técnica completa, ingeniería inversa e integración directa co
 
 ---
 
-## 🆕 Novedades v7.16 → v7.17.2
+## 🆕 Novedades v7.17.2 → v7.18
 
-* **Android y Build**: Paso al empaquetado **Split APKs**, `minSdkVersion` elevado a **29 (Android 10+)** y `targetSdkVersion: 36`.
-* **GraphQL (`api.disneylandparis.com/query`)**:
-  * `query activities`: se añade `medias { type media { url } }`.
-  * `query page`: se añade `borderColor` en `StandardGlobal.keyReasons`.
-* **Pases y Reservas**: Se añade `AP_RESERVATIONS_QUERY_KEY` (*Disneyland Pass*); se eliminan `getMagicPassSummaryQuery`, `FEATURE_TICKET_LINKING` y `RNPassKitHelper`.
-* **Mapas**: `tilesConfig714.json` → `tilesConfig717.json` (+2307 teselas de zoom 17) y se añaden `ORION_PREMIER_ACCESS_ICON` / `REFURBISHMENT_POI_ICON`.
-* **Seguridad y Stack**: Enmascaramiento de datos personales (`********`) en los logs de `/bookings/`, `/orders/`, `/pass/`, `/payment/`, `/reservations/`, `/ticket/`, `/unlink/`. Migración a `ExpoNetwork`, `ExpoLinearGradient` y Android Edge-to-Edge.
+* **Android y Build**: `version 7.18` (`versionCode 1017180298`, `BUILD_LABEL MAPLE_LAKE`), `minSdkVersion 29`, `targetSdkVersion 36` (empaquetado Split APKs sin cambios).
+* **Llave de habitación (Mobile Access)**: paso de **NFC → solo BLE** — se elimina el servicio HCE `AlAPDUService` y los permisos `NFC` / `BIND_NFC_SERVICE`, SDK Allegion BLE ampliado (`accesshub` / `accessblecredential`), nueva ruta `POST app/api/AccessRights/{accessRightId}/SaveLinkData`. *(SDK nativo, fuera del alcance REST/GraphQL de este cliente.)*
+* **Analíticas**: se añade el SDK **Amplitude** (`api.eu.amplitude.com`) junto a Segment; **AppDynamics** reducido.
+* **Mapas**: `tilesConfig717.json` → `tilesConfig718.json`.
+* **GraphQL / Pases**: superficie JS estable (`AP_RESERVATIONS_QUERY_KEY`, `getMagicPassSummaryQuery` sin cambios, una referencia `ELIGIBLE_TICKET` adicional); enmascaramiento de datos personales en los logs sin cambios.
 
 ➡️ Diff completo e historial de versiones: [**`CHANGELOG.md`**](./CHANGELOG.md).
 
@@ -67,7 +65,7 @@ python auth_manager.py login  # primer inicio de sesión: crea authenticated_ses
 
 ```mermaid
 graph TD
-    App[App Móvil v7.17.2 / Cliente Directo] --> APIGW[AWS API Gateway & CloudFront<br/>*.wdprapps.disney.com]
+    App[App Móvil v7.18 / Cliente Directo] --> APIGW[AWS API Gateway & CloudFront<br/>*.wdprapps.disney.com]
     App --> Akamai[Akamai Edge & GraphQL<br/>api.disneylandparis.com]
     App --> OneID[Disney OneID JGC v8<br/>registerdisney.go.com]
 
@@ -206,8 +204,8 @@ Lista completa: [spec §3.1](./DISNEYLAND_PARIS_API_SPEC.md#31-codes-derreur--r�
 * [**`requests/`**](./requests): Colección de peticiones ejecutables (`.http`).
 * [**`tools/verify_endpoints.py`**](./tools/verify_endpoints.py): Verificación automática de los endpoints públicos (ejecutada cada semana por GitHub Actions).
 * [**`auth_manager.py`**](./auth_manager.py) y [**`dining_scanner.py`**](./dining_scanner.py): Herramientas CLI listas para usar.
-* [**`assets/`**](./assets): Archivos de configuración extraídos (`app.config` v7.17.2).
-* [**`app/`**](./app): Árbol descompilado de referencia (la versión completa descompilada v7.17.2 está publicada en [**GitHub Releases**](../../releases)).
+* [**`assets/`**](./assets): Archivos de configuración extraídos (`app.config` v7.18).
+* [**`app/`**](./app): Árbol descompilado de referencia (la versión completa descompilada v7.18 está publicada en [**GitHub Releases**](../../releases)).
 
 ---
 

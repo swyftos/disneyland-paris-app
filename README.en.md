@@ -1,19 +1,19 @@
 [🇫🇷 Français](README.md) | [🇬🇧 English](README.en.md) | [🇪🇸 Español](README.es.md)
 
-> 🌐 *Translation of [`README.md`](README.md) (French is the source of truth) — last synced: 2026-11-27.*
+> 🌐 *Translation of [`README.md`](README.md) (French is the source of truth) — last synced: 2026-12-20.*
 
-# 🏰 Disneyland Paris — Reverse Engineering & API Documentation (v7.17.2)
+# 🏰 Disneyland Paris — Reverse Engineering & API Documentation (v7.18)
 
 [![Disney API](https://img.shields.io/badge/Disney_API-Official_Direct-blue.svg)](https://api.disneylandparis.com)
-[![Version](https://img.shields.io/badge/App_Version-7.17.2_(Build_1017172292)-purple.svg)](../../releases)
+[![Version](https://img.shields.io/badge/App_Version-7.18_(Build_1017180298)-purple.svg)](../../releases)
 [![Architecture](https://img.shields.io/badge/Stack-Expo_SDK_53_+_Hermes_v96-61dafb.svg)](https://reactnative.dev)
 [![Python](https://img.shields.io/badge/Python-3.10%2B-green.svg)](https://python.org)
 [![Auth](https://img.shields.io/badge/Auth-Disney_OneID_JGC_v8-red.svg)](https://registerdisney.go.com)
 
-Full technical specification, reverse engineering, and direct integration for the official **Disneyland Paris** mobile app APIs (**`fr.disneylandparis.android`, v7.17.2, `versionCode 1017172292`, `minSdkVersion 29` / Android 10+**).
+Full technical specification, reverse engineering, and direct integration for the official **Disneyland Paris** mobile app APIs (**`fr.disneylandparis.android`, v7.18, `versionCode 1017180298`, `minSdkVersion 29` / Android 10+**).
 
 > 📦 **Decompiled Source & Archives:**
-> * **v7.17.2 (latest)**: The full decompiled package is available in [**GitHub Releases**](../../releases).
+> * **v7.18 (latest)**: The full decompiled package is available in [**GitHub Releases**](../../releases).
 > * **v7.16 (previous)**: Archived on the [`archive/v7.16`](../../tree/archive/v7.16) branch and [`V7.16-archive`](../../releases/tag/V7.16-archive) tag.
 
 > ℹ️ The full specification ([`DISNEYLAND_PARIS_API_SPEC.md`](./DISNEYLAND_PARIS_API_SPEC.md)) is written in French.
@@ -21,7 +21,7 @@ Full technical specification, reverse engineering, and direct integration for th
 ---
 
 ## 📑 Table of Contents
-1. [What's New in v7.16 → v7.17.2](#-whats-new-in-v716--v7172)
+1. [What's New in v7.17.2 → v7.18](#-whats-new-in-v7172--v718)
 2. [Installation](#-installation)
 3. [API Architecture & Mapping](#-api-architecture--mapping)
 4. [Essential JSON Schemas](#-essential-json-schemas)
@@ -33,15 +33,13 @@ Full technical specification, reverse engineering, and direct integration for th
 
 ---
 
-## 🆕 What's New in v7.16 → v7.17.2
+## 🆕 What's New in v7.17.2 → v7.18
 
-* **Android & Build**: Switched to **Split APKs** packaging, `minSdkVersion` raised to **29 (Android 10+)**, `targetSdkVersion: 36`.
-* **GraphQL (`api.disneylandparis.com/query`)**:
-  * `query activities`: added `medias { type media { url } }`.
-  * `query page`: added `borderColor` in `StandardGlobal.keyReasons`.
-* **Pass & Reservations**: Added `AP_RESERVATIONS_QUERY_KEY` (*Disneyland Pass*); removed `getMagicPassSummaryQuery`, `FEATURE_TICKET_LINKING` and `RNPassKitHelper`.
-* **Maps**: `tilesConfig714.json` → `tilesConfig717.json` (+2,307 zoom-17 tiles), added `ORION_PREMIER_ACCESS_ICON` / `REFURBISHMENT_POI_ICON`.
-* **Security & Stack**: PII masking (`********`) in logs for `/bookings/`, `/orders/`, `/pass/`, `/payment/`, `/reservations/`, `/ticket/`, `/unlink/`. Migration to `ExpoNetwork`, `ExpoLinearGradient` and Android Edge-to-Edge.
+* **Android & Build**: `version 7.18` (`versionCode 1017180298`, `BUILD_LABEL MAPLE_LAKE`), `minSdkVersion 29`, `targetSdkVersion 36` (Split APKs packaging unchanged).
+* **Room key (Mobile Access)**: moved **NFC → BLE-only** — removed the HCE service `AlAPDUService` and the `NFC` / `BIND_NFC_SERVICE` permissions, expanded the Allegion BLE SDK (`accesshub` / `accessblecredential`), new route `POST app/api/AccessRights/{accessRightId}/SaveLinkData`. *(Native SDK, outside this client's REST/GraphQL scope.)*
+* **Analytics**: added the **Amplitude** SDK (`api.eu.amplitude.com`) alongside Segment; **AppDynamics** reduced.
+* **Maps**: `tilesConfig717.json` → `tilesConfig718.json`.
+* **GraphQL / Pass**: JS surface stable (`AP_RESERVATIONS_QUERY_KEY`, `getMagicPassSummaryQuery` unchanged, one extra `ELIGIBLE_TICKET` reference); log PII masking unchanged.
 
 ➡️ Full diff and version history: [**`CHANGELOG.md`**](./CHANGELOG.md).
 
@@ -67,7 +65,7 @@ python auth_manager.py login  # first login: creates authenticated_session.json 
 
 ```mermaid
 graph TD
-    App[Mobile App v7.17.2 / Direct Client] --> APIGW[AWS API Gateway & CloudFront<br/>*.wdprapps.disney.com]
+    App[Mobile App v7.18 / Direct Client] --> APIGW[AWS API Gateway & CloudFront<br/>*.wdprapps.disney.com]
     App --> Akamai[Akamai Edge & GraphQL<br/>api.disneylandparis.com]
     App --> OneID[Disney OneID JGC v8<br/>registerdisney.go.com]
 
@@ -206,8 +204,8 @@ Full list: [spec §3.1](./DISNEYLAND_PARIS_API_SPEC.md#31-codes-derreur--résolu
 * [**`requests/`**](./requests): Runnable request collection (`.http`).
 * [**`tools/verify_endpoints.py`**](./tools/verify_endpoints.py): Automatic check of public endpoints (run weekly by GitHub Actions).
 * [**`auth_manager.py`**](./auth_manager.py) & [**`dining_scanner.py`**](./dining_scanner.py): Ready-to-use CLI tools.
-* [**`assets/`**](./assets): Extracted configuration files (`app.config` v7.17.2).
-* [**`app/`**](./app): Reference decompiled tree (the full decompiled v7.17.2 build is published in [**GitHub Releases**](../../releases)).
+* [**`assets/`**](./assets): Extracted configuration files (`app.config` v7.18).
+* [**`app/`**](./app): Reference decompiled tree (the full decompiled v7.18 build is published in [**GitHub Releases**](../../releases)).
 
 ---
 
